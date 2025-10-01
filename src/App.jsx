@@ -17,7 +17,7 @@ const seatTypes = {
 
 const bookedSeats = ["S 701","S 715","S 708"];
 
-const currency = "INR";
+const currency = {code:"INR", symbol:"₹"};
 
 const onBookingComplete = () => {};
 

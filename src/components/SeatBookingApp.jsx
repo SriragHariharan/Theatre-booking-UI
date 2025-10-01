@@ -1,4 +1,5 @@
 import Header from "./Header";
+import LegendBar from "./LegendBar";
 import Screen from "./Screen";
 import Seat from "./Seat";
 function SeatBookingApp({
@@ -54,9 +55,10 @@ function SeatBookingApp({
                 ))
             )
         }
-</div>
+        </div>
 
         {/* legends/menu */}
+        <LegendBar seatTypes={seatTypes} currency={currency} />
         {/* booking summary  */}
         {/* book seats button */}
     </div>
