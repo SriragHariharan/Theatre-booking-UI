@@ -1,0 +1,57 @@
+import Seat from "./Seat";
+function SeatBookingApp({
+    title, 
+    subTitle,
+    seatTypes,
+    bookedSeats,
+    currency,
+    onBookingComplete
+}) {
+
+  return (
+    <div>
+        {/* title */}
+        {/* screen */}
+        {/* seats map */}
+        <div>
+        {
+            // Loop through each seat type (e.g., regular, gold, vip)
+            Object.entries(seatTypes).map(([key, value]) =>
+
+                // Loop through each row defined for that seat type
+                Array(value?.rows).fill(0)?.map((row, rowIndex) => (
+                    <div
+                        key={rowIndex}
+                        className="flex flex-row items-center justify-center"
+                    >
+                    {
+                        // Generate seats per row
+                        Array(value?.seatsPerRow)?.fill(0)?.map((_, seatIndex) => {
+                            const seatRow = rowIndex + 1;
+                            const seatNumber = String(seatIndex + 1).padStart(2, '0');
+                            const seatID = `${value?.code} ${seatRow}${seatNumber}`;
+                            return (
+                                <Seat
+                                    key={row + seatIndex}
+                                    seatID={seatID}
+                                    isBooked={bookedSeats.includes(seatID)}
+                                    aislePosition={seatIndex + 1 === value?.aislePosition}
+                                    seatColor={value?.seatColor}
+                                />
+                            );
+                        })
+                    }
+                    </div>
+                ))
+            )
+        }
+</div>
+
+        {/* legends/menu */}
+        {/* booking summary  */}
+        {/* book seats button */}
+    </div>
+  )
+}
+
+export default SeatBookingApp
