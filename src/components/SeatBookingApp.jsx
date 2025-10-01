@@ -1,7 +1,8 @@
+import Header from "./Header";
+import Screen from "./Screen";
 import Seat from "./Seat";
 function SeatBookingApp({
-    title, 
-    subTitle,
+    movieDetails,
     seatTypes,
     bookedSeats,
     currency,
@@ -9,9 +10,17 @@ function SeatBookingApp({
 }) {
 
   return (
-    <div>
+    <div className="bg-gray-50 min-h-screen">
         {/* title */}
+        <Header 
+            movieName={movieDetails?.movieName} 
+            language={movieDetails?.language} 
+            theatreName={movieDetails?.theatreName} 
+            time={movieDetails?.time} 
+            date={movieDetails?.date}  
+        />
         {/* screen */}
+        <Screen />
         {/* seats map */}
         <div>
         {
