@@ -1,3 +1,4 @@
+import { useState } from "react";
 import SeatBookingApp from "./components/SeatBookingApp"
 
 // demo data for seat booking
@@ -15,13 +16,16 @@ const seatTypes = {
   vip: { name: "VIP", code: "V", price: 300, rows: 1, seatsPerRow: 4, aislePosition: 0, seatColor: "rose", ticketCost: 300 },
 }
 
-const bookedSeats = ["S 701","S 715","S 708"];
-
 const currency = {code:"INR", symbol:"₹"};
 
-const onBookingComplete = () => {};
 
 function App() {
+  const [bookedSeats, setBookedSeats] = useState(["S 701","S 715","S 708"]);
+  const onBookingComplete = (bookedSeatsList) => {
+    const bookedSeatIDs = bookedSeatsList.map(seat => seat.seatID);
+    setBookedSeats([...bookedSeats, ...bookedSeatIDs]);
+  };
+
   return (
     <div>
       <SeatBookingApp 
